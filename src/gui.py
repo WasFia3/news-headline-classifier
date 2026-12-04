@@ -22,8 +22,8 @@ from data_processor import load_and_preprocess_data
 from train_models import train_and_evaluate_models
 from visualizer import generate_performance_visuals
 
-PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET_FILE_PATH = os.path.join(PROJECT_DIR, 'train.parquet.parquet')
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATASET_FILE_PATH = os.path.join(PROJECT_DIR, 'data', 'train.parquet')
 
 # --- Colour palette (coolors.co/d9ed92-...-184e77) ---
 CREAM = "#D9ED92"
@@ -526,7 +526,7 @@ class NewsClassifierApp:
             logistic_f1_score=m['lr_f1'],
             decision_tree_f1_score=m['dt_f1'],
         )
-        self._set_status("Saved decision_tree_graph.png and performance_comparison_chart.png.", LIME)
+        self._set_status("Saved decision_tree_graph.png and performance_comparison_chart.png to outputs/.", LIME)
 
     def _set_status(self, message, colour=LIME):
         self.status_label.config(text=message, fg=colour)
